@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sales - StockFlow{% endblock %}
+{% block content %}
+<h1>Sales History</h1>
+<section class="card">
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Cashier</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for sale in sales %}
+      <tr><td>{{ sale.invoice_number }}</td><td>{{ sale.customer_name }}</td><td>${{ "%.2f"|format(sale.total) }}</td><td>{{ sale.cashier_name }}</td><td>{{ sale.created_at }}</td></tr>
+    {% else %}<tr><td colspan="5">No sales recorded.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

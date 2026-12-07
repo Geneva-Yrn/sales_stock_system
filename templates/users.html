@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Users - StockFlow{% endblock %}
+{% block content %}
+<h1>User Management</h1>
+<section class="card form-grid">
+  <form method="post" action="{{ url_for('add_user') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Add User</h2>
+    <label>Full Name<input name="name" required></label>
+    <label>Username<input name="username" required></label>
+    <label>Password<input type="password" name="password" minlength="8" required></label>
+    <label>Role
+      <select name="role"><option>Cashier</option><option>Admin</option></select>
+    </label>
+    <button type="submit">Add User</button>
+  </form>
+  <div>
+    <h2>Existing Users</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Username</th><th>Role</th></tr></thead>
+      <tbody>
+      {% for user in users %}
+      <tr><td>{{ user.name }}</td><td>{{ user.username }}</td><td>{{ user.role }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

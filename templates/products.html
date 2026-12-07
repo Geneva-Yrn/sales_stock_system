@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Products - StockFlow{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<form class="search" method="get">
+  <input name="search" value="{{ request.args.get('search', '') }}" placeholder="Search name or SKU">
+  <button type="submit">Search</button>
+</form>
+{% if current_user.role == 'Admin' %}
+<section class="card form-grid">
+  <form method="post" action="{{ url_for('add_category') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Add Category</h2>
+    <label>Name<input name="name" required></label>
+    <button type="submit">Add Category</button>
+  </form>
+  <form method="post" action="{{ url_for('add_product') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Add Product</h2>
+    <label>Name<input name="name" maxlength="100" required></label>
+    <label>SKU<input name="sku" maxlength="30" required></label>
+    <label>Category
+      <select name="category_id"><option value="">None</option>{% for category in categories %}<option value="{{ category.id }}">{{ category.name }}</option>{% endfor %}</select>
+    </label>
+    <div class="two-column">
+      <label>Cost Price<input name="cost_price" type="number" min="0" step="0.01" required></label>
+      <label>Selling Price<input name="selling_price" type="number" min="0" step="0.01" required></label>
+      <label>Quantity<input name="quantity" type="number" min="0" required></label>
+      <label>Reorder Level<input name="reorder_level" type="number" min="0" value="5" required></label>
+    </div>
+    <button type="submit">Add Product</button>
+  </form>
+</section>
+{% endif %}
+<section class="card">
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>SKU</th><th>Category</th><th>Cost</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for product in products %}
+      <tr>
+        <td>{{ product.name }}</td><td>{{ product.sku }}</td><td>{{ product.category_name or '-' }}</td>
+        <td>${{ "%.2f"|format(product.cost_price) }}</td><td>${{ "%.2f"|format(product.selling_price) }}</td>
+        <td>{{ product.quantity }}</td>
+        <td>{% if product.quantity <= product.reorder_level %}<span class="badge danger">Low stock</span>{% else %}<span class="badge success">In stock</span>{% endif %}</td>
+      </tr>
+    {% else %}<tr><td colspan="7">No products found.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

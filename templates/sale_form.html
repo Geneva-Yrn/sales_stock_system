@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}New Sale - StockFlow{% endblock %}
+{% block content %}
+<h1>Record a Sale</h1>
+<section class="card narrow-card">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Customer Name
+      <input name="customer_name" maxlength="100" required>
+    </label>
+    <label>Product
+      <select name="product_id" required>
+        <option value="">Select a product</option>
+        {% for product in products %}
+        <option value="{{ product.id }}">{{ product.name }} ({{ product.quantity }} available) - ${{ "%.2f"|format(product.selling_price) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Quantity
+      <input name="quantity" type="number" min="1" value="1" required>
+    </label>
+    <button type="submit">Complete Sale</button>
+  </form>
+</section>
+{% endblock %}

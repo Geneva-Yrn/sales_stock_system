@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - StockFlow{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="metrics">
+  <article><span>Products</span><strong>{{ metrics.products }}</strong></article>
+  <article><span>Units in Stock</span><strong>{{ metrics.stock }}</strong></article>
+  <article><span>Total Sales</span><strong>${{ "%.2f"|format(metrics.sales) }}</strong></article>
+  <article><span>Low Stock Items</span><strong>{{ metrics.low_stock }}</strong></article>
+</div>
+<section class="card">
+  <h2>Recent Sales</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Cashier</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for sale in recent_sales %}
+      <tr><td>{{ sale.invoice_number }}</td><td>{{ sale.customer_name }}</td><td>${{ "%.2f"|format(sale.total) }}</td><td>{{ sale.cashier_name }}</td><td>{{ sale.created_at }}</td></tr>
+    {% else %}<tr><td colspan="5">No sales yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}
