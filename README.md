@@ -1,4 +1,4 @@
-# StockFlow - Small Business Sales and Stock Management
+# StockFlow - Small Business Sales and Stock Management@
 
 StockFlow is a Flask and SQLite mini project that provides authentication, role-based access control, product and category management, stock tracking, sales recording, and dashboard reporting.
 
